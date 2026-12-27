@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reddy voting card</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0E14;--side:#0F131C;--card:#141A26;--line:#232B3A;--tx:#E8EDF5;--mut:#8C97AB;--ac:#00F2FE;--on:#04141A;--r:12px}
+[data-t=oled]{--bg:#000;--side:#000;--card:#0A0A0A;--line:#222;--ac:#10B981;--r:8px}
+[data-t=swiss]{--bg:#F4F2EC;--side:#F4F2EC;--card:#FFFEFA;--line:#181818;--tx:#181818;--mut:#55534D;--ac:#C8301E;--on:#fff;--r:0}
+[data-t=tokyo]{--bg:#0D0B18;--side:#131026;--card:#18142E;--line:#2D2552;--ac:#FF4FB8;--mut:#9C95C4;--r:10px}
+[data-t=bento]{--bg:#101215;--side:#101215;--card:#1A1D22;--line:#343A43;--ac:#F59E0B;--on:#1a1100;--r:20px}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif;line-height:1.2}.m{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mut)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:var(--r);min-height:44px;padding:0 16px;cursor:pointer}
+button.on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+header{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line)}.brand{font-size:24px;margin-right:16px}
+.sp{width:24px}
+#app{display:grid;grid-template-columns:232px 1fr;min-height:760px}
+aside{background:var(--side);border-right:1px solid var(--line);padding:16px}aside h3{font-size:13px;color:var(--mut);margin:16px 8px 8px}
+aside button{display:flex;justify-content:space-between;align-items:center;width:100%;border-color:transparent;padding:0 12px}
+main{padding:24px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;min-width:0}
+.pic{display:block;width:100%;height:100%;object-fit:cover}.body{padding:12px 16px}.body h3{font-size:15px}
+.collage{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:176px;gap:8px;grid-auto-flow:dense}
+.collage .card{position:relative}.collage .cap{position:absolute;inset:auto 0 0;background:#000b;color:#fff;padding:8px 12px}.cap .m{color:#ccc}
+.collage .big{grid-area:span 2/span 2}.collage .wide{grid-column:span 2}.collage .tall{grid-row:span 2}
+.collage .text{padding:16px}.collage .text h3{font-size:20px;margin-top:8px}
+.split{display:grid;grid-template-columns:1fr 400px;gap:16px}.split .collage{grid-template-columns:repeat(3,1fr)}
+.post{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;align-self:start}.post .hero{height:240px}.post .body{padding:16px}.post h2{font-size:22px;margin:8px 0}
+.c{border-left:2px solid var(--line);padding:4px 12px;margin-top:12px}.row{display:flex;gap:8px;margin:12px 0}
+.masonry{columns:4;column-gap:16px}.masonry .card{break-inside:avoid;margin-bottom:16px}
+.feed{max-width:680px;margin:auto;display:grid;gap:16px}.feed .hero{height:360px}
+.compact{border-top:1px solid var(--line)}.compact .card{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;border-width:0 0 1px;border-radius:0;background:none;padding:8px}.compact .th{height:56px}
+.reader{max-width:640px;margin:auto;font-size:18px;line-height:1.7}.reader h2{font-size:34px;margin:8px 0 16px}.reader p{margin-bottom:16px}
+.reels{display:flex;gap:16px;justify-content:center;align-items:flex-end}.reel{width:400px;height:712px;position:relative}.reel .cap{position:absolute;inset:auto 0 0;background:#000b;color:#fff;padding:16px}
+.acts{display:grid;gap:8px}
+.vote{max-width:880px;margin:32px auto;padding:0 24px}.vote label{display:flex;gap:16px;padding:16px;border:1px solid var(--line);border-radius:var(--r);margin-top:8px;min-height:44px}
+@media(max-width:700px){header{flex-wrap:nowrap;overflow-x:auto;padding:8px}header span{white-space:nowrap}#app{display:block}aside{display:flex;overflow-x:auto;gap:8px;border:0;border-bottom:1px solid var(--line);padding:8px}aside h3{display:none}aside button{width:auto;white-space:nowrap;gap:8px}main{padding:8px}.split{display:block}.split .collage{grid-template-columns:repeat(2,1fr);grid-auto-rows:128px}.post{margin-top:8px}.masonry{columns:2;column-gap:8px}.sp{display:none}}
+</style></head><body data-t="obsidian">
+<header><span class="brand">Reddy</span><span id="L"></span><span class="sp"></span><span id="T"></span></header>
+<div id="app"><aside id="S"></aside><main id="M"></main></div>
+<section class="vote"><h2>Visual voting card: Reddy theme and architecture suite</h2>
+<p class="m">Mockups use made-up sample posts and drawn artwork.</p>
+<label><input type="checkbox"> <span><b>Option A (recommended): full Reddy suite.</b> Next.js App Router, layouts above, HLS video, lightbox, categories and favorites, 5 themes. Built on sample data until Reddit access is settled.</span></label>
+<label><input type="checkbox"> <span><b>Option B: basic public JSON reader.</b> No login, video player or themes. Reddit has reportedly shut off public JSON, so this may not work at all.</span></label></section>
+<script>
+const subs=['Astrophotos','EarthScapes','CityAfterDark','RetroGaming','DeskSetups','LongReads'];
+const titles=['Forty hours on the Carina ridge','Fog rolling through the gorge at 6am','Rain on the night market','My shelf of boxed cartridges','Walnut desk, one cable','Why old maps got coastlines wrong','Comet over the radio dish','Low tide left a mirror'];
+const P=[['#0b1030','#3b2a6b','#e08a4a'],['#9fb4b8','#4d6a68','#17262a'],['#120a2a','#7a2456','#f2a03d'],['#203a30','#3f7d5a','#e6c35c'],['#d9c7ac','#8a6440','#2b211a'],['#1c2b45','#4a6fa5','#d8e3ef']];
+function art(i){const[a,b,c]=P[i%6];let d='';for(let k=0;k<40;k++)d+=`<circle cx="${(k*97+i*53)%400}" cy="${(k*61+i*31)%160}" r="${k%7?1:2.2}" fill="#fff" opacity=".7"/>`;
+return `<svg class="pic" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="${a}"/>${i%2?'':d}<circle cx="${90+i*47%240}" cy="${80+i*29%70}" r="${24+i*11%30}" fill="${c}"/><path d="M0 ${200-i*13%60}L90 ${140+i*17%50}L190 ${230-i*7%40}L280 ${130+i*23%60}L400 ${210-i*5%50}V300H0Z" fill="${b}"/><path d="M0 250L130 ${200+i*9%40}L260 260L400 ${215+i*19%35}V300H0Z" fill="#000" opacity=".45"/></svg>`}
+let sel=0,layout='Collage',open=0;
+const n=i=>({s:subs[(sel+(i?i%3:0))%6],t:titles[(i+sel)%8],u:(12.4-i*.7).toFixed(1)+'k',c:418-i*29});
+const meta=p=>`<span class="m">r/${p.s} · ▲ ${p.u} · ${p.c} comments</span>`;
+const tile=(i,cls)=>{const p=n(i);return cls=='text'?`<div class="card text wide" data-i="${i}">${meta(p)}<h3>${p.t}</h3></div>`:`<div class="card ${cls}" data-i="${i}">${art(i+sel)}<div class="cap">${cls?p.t+'<br>':''}<span class="m">r/${p.s} · ▲ ${p.u}</span></div></div>`};
+const card=(i,h)=>{const p=n(i);return `<div class="card" data-i="${i}"><div class="hero" style="height:${h?h+'px':''}">${art(i+sel)}</div><div class="body"><h3>${p.t}</h3>${meta(p)}</div></div>`};
+const post=()=>{const p=n(open);return `<article class="post"><div class="hero">${art(open+sel)}</div><div class="body">${meta(p)}<h2>${p.t}</h2><div class="row"><button class="on">▲ Upvote</button><button>Save</button><button>Full size</button></div><div class="c"><span class="m">quietorbit · 2h</span><br>The colour in the upper third is superb. What was your exposure?</div><div class="c"><span class="m">OP · 1h</span><br>Three minutes per frame, stacked over four nights.</div></div></article>`};
+const R={
+Collage:()=>`<div class="split"><div class="collage">${['big','','tall','','wide','text','','','wide'].map((c,i)=>tile(i,c)).join('')}</div>${post()}</div>`,
+Masonry:()=>`<div class="masonry">${[260,160,320,200,180,300,150,240,220,170,280,190].map((h,i)=>card(i,h)).join('')}</div>`,
+Feed:()=>`<div class="feed">${[0,1,2].map(i=>card(i)).join('')}</div>`,
+Compact:()=>`<div class="compact">${[...Array(10).keys()].map(i=>{const p=n(i);return `<div class="card" data-i="${i}"><div class="th">${art(i+sel)}</div><div><h3>${p.t}</h3>${meta(p)}</div><button>Save</button></div>`}).join('')}</div>`,
+Reader:()=>`<article class="reader"><span class="m">r/LongReads · 9 min read</span><h2>Why old maps got coastlines wrong</h2><p>For centuries a mapmaker could fix latitude from the sun but could only guess at longitude. Every east to west distance carried the guess with it.</p><p>Copyists then repeated each other. A bay drawn once from a hurried sighting could survive on charts for a hundred years.</p><div class="c"><span class="m">quietorbit · ▲ 812</span><br>The clock problem is the whole story here.<div class="c"><span class="m">tidewriter · ▲ 240</span><br>Agreed, though printing costs kept bad plates in use too.</div></div></article>`,
+Reels:()=>`<div class="reels"><div class="card reel">${art(sel+2)}<div class="cap"><h3>${titles[2]}</h3><span class="m">r/${subs[sel]} · 0:14 / 0:32</span></div></div><div class="acts"><button class="on">▲</button><button>Sound</button><button>Save</button><button>Next</button></div></div>`};
+function draw(){
+L.innerHTML=Object.keys(R).map(k=>`<button class="${k==layout?'on':''}" data-l="${k}">${k}</button>`).join(' ');
+T.innerHTML=['obsidian','oled','swiss','tokyo','bento'].map(k=>`<button class="${k==document.body.dataset.t?'on':''}" data-th="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join(' ');
+S.innerHTML='<h3>Pinned</h3>'+subs.map((s,i)=>`${i==3?'<h3>Hobbies</h3>':''}<button class="${i==sel?'on':''}" data-s="${i}">r/${s}<span>${[24,11,8,5,3,2][i]}</span></button>`).join('');
+M.innerHTML=R[layout]()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-l],[data-th],[data-s],[data-i]');if(!b)return;const d=b.dataset;
+if(d.l)layout=d.l;if(d.th)document.body.dataset.t=d.th;if(d.s){sel=+d.s;open=0}if(d.i){open=+d.i;layout='Collage'}draw();if(d.i&&innerWidth<=700)document.querySelector('.post').scrollIntoView()});
+const q=new URLSearchParams(location.search);layout=q.get('l')||layout;document.body.dataset.t=q.get('t')||'obsidian';draw();
+</script></body></html>
