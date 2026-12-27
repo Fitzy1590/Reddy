@@ -1,0 +1,5 @@
+{
+  "outputStyle": "concise",
+  "permissions": { "deny": ["Read(**/*.env*)", "Read(**/*.jks)", "Read(**/*.p12)", "Read(**/secrets/**)", "Edit(.github/workflows/**)"] },
+  "hooks": { "Stop": [ { "hooks": [ { "type": "command", "command": "if [ -f package.json ]; then out=$(npm test -- --reporter=dot 2>&1) || { echo \"$out\" | head -50 >&2; exit 2; }; fi" } ] } ] }
+}
